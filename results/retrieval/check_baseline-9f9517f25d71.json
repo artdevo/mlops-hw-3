@@ -1,0 +1,42 @@
+{
+ "config": "baseline-9f9517f25d71",
+ "k": 4,
+ "modes": {
+  "dense": {
+   "recall_at_k": "8/9",
+   "required_retrieved": "2/2",
+   "misses": [
+    [
+     "dev-05",
+     "aurora_rules",
+     [
+      "account_security",
+      "internal_sharing",
+      "public_links",
+      "roles"
+     ]
+    ]
+   ],
+   "access_violations": [],
+   "stale_version_hits": 0
+  },
+  "hybrid": {
+   "recall_at_k": "8/9",
+   "required_retrieved": "2/2",
+   "misses": [
+    [
+     "dev-05",
+     "aurora_rules",
+     [
+      "account_security",
+      "internal_sharing",
+      "public_links",
+      "roles"
+     ]
+    ]
+   ],
+   "access_violations": [],
+   "stale_version_hits": 0
+  }
+ }
+}

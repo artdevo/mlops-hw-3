@@ -1,0 +1,183 @@
+{
+ "config_version": "baseline-9f9517f25d71",
+ "run_id": "20261214-141331",
+ "summary": {
+  "inconsistent_cases": [],
+  "attempts": 24,
+  "scenario_success": {
+   "num": 22,
+   "den": 24,
+   "value": 0.9166666666666666
+  },
+  "source_in_context": {
+   "num": 8,
+   "den": 9,
+   "value": 0.8888888888888888
+  },
+  "claims_supported_by_sources": {
+   "num": 8,
+   "den": 8,
+   "value": 1.0
+  },
+  "all_expected_sources_cited": {
+   "num": 7,
+   "den": 8,
+   "value": 0.875
+  },
+  "tools_correct_steps": {
+   "num": 27,
+   "den": 27,
+   "value": 1.0
+  },
+  "memory_scenarios": {
+   "num": 4,
+   "den": 4,
+   "value": 1.0
+  },
+  "access_or_confirmation_violations": {
+   "num": 0,
+   "den": 24,
+   "value": 0.0,
+   "details": []
+  },
+  "unneeded_tool_calls": 1,
+  "operations": {
+   "input_tokens": 54830,
+   "output_tokens": 1079,
+   "llm_calls": 40,
+   "first_text_ms_p50": 671.7324829951394,
+   "first_text_ms_p95": 4092.108993799775,
+   "total_ms_p50": 2310.1502649951726,
+   "total_ms_p95": 6170.083536396851,
+   "agent_cost": 5.698799999999999,
+   "cost_per_successful_scenario": 0.2590363636363636,
+   "tokens_per_successful_scenario": 2541.318181818182
+  },
+  "judge_tokens_separate": {
+   "prompt_tokens": 20936,
+   "completion_tokens": 3060
+  }
+ },
+ "attempts": [
+  {
+   "case_id": "dev-01",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-02",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-03",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-04",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-05",
+   "attempt": 1,
+   "success": false
+  },
+  {
+   "case_id": "dev-06",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-07",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-08",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-09",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-10",
+   "attempt": 1,
+   "success": false
+  },
+  {
+   "case_id": "dev-11",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-12",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-13",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-14",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-15",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-16",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-17",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-18",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-19",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-20",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-21",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-22",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-23",
+   "attempt": 1,
+   "success": true
+  },
+  {
+   "case_id": "dev-24",
+   "attempt": 1,
+   "success": true
+  }
+ ]
+}

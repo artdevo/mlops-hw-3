@@ -1,0 +1,31 @@
+{
+ "created_at": "2026-12-14T14:59:30+0000",
+ "git_commit": null,
+ "config_version": "candidate-c5663af6a1c6",
+ "versions": {
+  "code": "36bfd5db6686",
+  "config": "candidate-c5663af6a1c6",
+  "tool_schema": "eb94e4a666c4",
+  "knowledge_sha256": "69820e08330a",
+  "corpus": "main",
+  "index_collection": "docs_main",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "llm_model": "gpt://b1gv4m4vdn58mat55ggl/aliceai-llm-flash"
+ },
+ "kind": "eval",
+ "args": {
+  "config": "candidate",
+  "splits": "custom",
+  "cases": "",
+  "repeats": 2,
+  "categories": "",
+  "gate": false,
+  "no_judge": false,
+  "review_sample": 12,
+  "url": "http://app:8000",
+  "data": "/data"
+ },
+ "judge_model": "gpt://b1gv4m4vdn58mat55ggl/aliceai-llm-flash",
+ "judge_prompt": "judge-v3",
+ "repeats": 2
+}

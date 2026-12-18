@@ -1,0 +1,53 @@
+{
+ "created_at": "2026-12-17T04:45:01+0000",
+ "git_commit": null,
+ "config_version": "candidate-c5663af6a1c6",
+ "versions": {
+  "code": "36bfd5db6686",
+  "config": "candidate-c5663af6a1c6",
+  "tool_schema": "eb94e4a666c4",
+  "knowledge_sha256": "69820e08330a",
+  "corpus": "main",
+  "index_collection": "docs_main",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "llm_model": "gpt://b1gv4m4vdn58mat55ggl/aliceai-llm-flash"
+ },
+ "kind": "load",
+ "args": {
+  "config": "candidate",
+  "concurrency": 1,
+  "levels": "",
+  "requests": 30,
+  "warmup": 3,
+  "url": "http://app:8000"
+ },
+ "levels": [
+  1
+ ],
+ "mix": [
+  [
+   "alice",
+   "Можно загрузить файл 800 МиБ на Team?"
+  ],
+  [
+   "alice",
+   "Какой у нас сейчас тариф?"
+  ],
+  [
+   "boris",
+   "Сколько дней хранится корзина на тарифе Business?"
+  ],
+  [
+   "anton",
+   "Работает ли сейчас загрузка файлов?"
+  ],
+  [
+   "olga",
+   "Какие бывают роли и что может оператор поддержки?"
+  ],
+  [
+   "boris",
+   "Какой лимит запросов API у нашей организации?"
+  ]
+ ]
+}

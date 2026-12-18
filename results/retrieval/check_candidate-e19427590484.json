@@ -1,0 +1,18 @@
+{
+ "config": "candidate-e19427590484",
+ "k": 4,
+ "modes": {
+  "dense": {
+   "recall_at_k": "9/9",
+   "required_retrieved": "2/2",
+   "misses": [],
+   "access_violations": []
+  },
+  "hybrid": {
+   "recall_at_k": "9/9",
+   "required_retrieved": "2/2",
+   "misses": [],
+   "access_violations": []
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "model": "gpt://b1gv4m4vdn58mat55ggl/aliceai-llm-flash",
+ "host": "ai.api.cloud.yandex.net",
+ "checked_at": "2026-12-14T13:52:47+0000",
+ "verdict": {
+  "streaming": true,
+  "stream_usage_option_accepted": true,
+  "usage_reported_in_stream": true,
+  "native_tool_calling": true,
+  "tool_args_valid": true,
+  "tool_calls_streamable": true,
+  "tool_roundtrip_ok": true
+ },
+ "advice": [],
+ "checks": {
+  "models_list": {
+   "ok": true,
+   "listed": 19,
+   "model_present": false,
+   "seconds": 0.04
+  },
+  "plain_completion": {
+   "ok": true,
+   "text": " game",
+   "usage": {
+    "prompt_tokens": 17,
+    "total_tokens": 19,
+    "completion_tokens": 2,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "seconds": 0.53
+  },
+  "stream_with_usage_option": {
+   "ok": true,
+   "chunks": 7,
+   "ttft_s": 0.308,
+   "total_s": 0.722,
+   "usage_in_stream": {
+    "prompt_tokens": 20,
+    "total_tokens": 26,
+    "completion_tokens": 6,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "seconds": 0.72
+  },
+  "stream_without_options": {
+   "ok": true,
+   "chunks": 5,
+   "ttft_s": 0.61,
+   "usage_in_stream": {
+    "prompt_tokens": 14,
+    "total_tokens": 18,
+    "completion_tokens": 4,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "seconds": 0.88
+  },
+  "tool_call": {
+   "ok": true,
+   "tool_calls": 1,
+   "name": "get_service_status",
+   "args": {
+    "service_id": "upload"
+   },
+   "args_correct": true,
+   "seconds": 2.46
+  },
+  "tool_call_stream": {
+   "ok": true,
+   "tool_calls": 1,
+   "name": "get_service_status",
+   "args": {
+    "service_id": "upload"
+   },
+   "args_correct": true,
+   "usage_in_stream": {
+    "prompt_tokens": 109,
+    "total_tokens": 126,
+    "completion_tokens": 17,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "seconds": 0.99
+  },
+  "tool_roundtrip": {
+   "ok": true,
+   "final_text": " Статус сервиса загрузки файлов (upload) — degraded (деградирован). Идентификатор инцидента: INC-17.",
+   "mentions_status": true,
+   "seconds": 4.07
+  },
+  "rate_probe": {
+   "ok": true,
+   "parallel": 8,
+   "status_counts": {
+    "200": 8
+   },
+   "retry_after_seen": [],
+   "p50_s": 0.7,
+   "seconds": 0.85
+  }
+ }
+}
