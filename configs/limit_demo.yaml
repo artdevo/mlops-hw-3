@@ -1,0 +1,33 @@
+# ДЕМОНСТРАЦИЯ остановки по лимиту (max_steps: 1): запрос, требующий инструмента, завершается с причиной limit_steps. Не для оценки.
+# Версионируемая конфигурация агента. config_version = хэш этого файла + файла подсказки.
+name: limit_demo
+llm:
+  model: null            # null = LLM_MODEL из окружения
+  temperature: 0
+  max_output_tokens: 600
+  timeout_s: 30
+  max_retries: 2         # повторы на 429/5xx/таймаут; ограничены общим дедлайном запроса
+prompt_file: prompts/agent_v1.md
+embedding:
+  model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2   # проверить поддержку в fastembed на дне 2
+retrieval:
+  top_k: 4
+  lexical_boost: true    # точное совпадение ID-подобных токенов (NOTE-731 и т.п.)
+  tenant_slot: 0          # слот под документы организации/оператора среди результатов (одно изменение candidate)
+  corpus: main           # корпус документов (для эксперимента с обновлением — отдельная копия)
+memory:
+  top_k: 3
+limits:
+  max_steps: 1                 # итераций цикла агента
+  max_tool_calls: 6
+  max_identical_calls: 2       # повтор одного и того же вызова с теми же аргументами
+  max_input_chars: 12000       # проверка до запроса к LLM
+  context_budget_chars: 6000   # порядок отбора: системные правила > сообщение > документы > память > история
+  request_deadline_s: 60
+  max_concurrency: 8
+pricing:                       # заполнить из страницы тарифов провайдера
+  currency: USD
+  input_per_1m_tokens: null
+  output_per_1m_tokens: null
+  source: null
+  date: null
