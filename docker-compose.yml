@@ -1,0 +1,84 @@
+# Версии образов зафиксированы. Агент: Postgres + Qdrant. Учебный доменный сервис хранит состояние в своём SQLite (том domaindata).
+name: nimbusdesk
+services:
+  postgres:
+    image: postgres:16.4
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus
+      POSTGRES_DB: nimbus
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    volumes: [qdrantdata:/qdrant/storage]
+    ports: ["6333:6333"]
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment: { COLLECTOR_OTLP_ENABLED: "true" }
+    ports: ["16686:16686"]
+
+  domain:
+    build: .
+    command: uvicorn domain_service.main:app --host 0.0.0.0 --port 8001
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      DOMAIN_DB_PATH: /var/lib/domain/domain.db
+      TEST_MODE: ${TEST_MODE:-0}
+    volumes: ["./data:/data:ro", "domaindata:/var/lib/domain"]
+    ports: ["8001:8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8001/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://nimbus:nimbus@postgres:5432/nimbus
+      QDRANT_URL: http://qdrant:6333
+      DOMAIN_URL: http://domain:8001
+      AGENT_CONFIG: ${AGENT_CONFIG:-baseline}
+      TEST_MODE: ${TEST_MODE:-0}
+      OTLP_ENDPOINT: http://jaeger:4317
+      DATA_DIR: /data
+    volumes: ["./data:/data:ro", "./configs:/app/configs:ro", "./prompts:/app/prompts:ro", "./results:/app/results"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      qdrant: { condition: service_started }
+      domain: { condition: service_healthy }
+    ports: ["8000:8000"]
+    restart: unless-stopped        # POST /_test/restart (операция restart_application) завершает процесс, контейнер поднимается снова
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health/live')"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  # Инструменты оценки, нагрузки и разбора результатов: тот же образ, запускаются командой `docker compose run` (make eval/load/...).
+  tools:
+    build: .
+    profiles: ["tools"]
+    env_file: .env
+    environment:
+      APP_URL: http://app:8000
+      DATA_DIR: /data
+      TEST_MODE: ${TEST_MODE:-0}
+      AGENT_CONFIG: ${AGENT_CONFIG:-baseline}
+      GIT_COMMIT: ${GIT_COMMIT:-}
+    volumes: ["./data:/data:ro", "./results:/app/results"]
+
+volumes:
+  pgdata:
+  qdrantdata:
+  domaindata:
